@@ -18,6 +18,7 @@ from datetime import datetime
 import homeassistant.util.dt as dt_util
 from homeassistant.components.recorder.models import (
     StatisticData,
+    StatisticMeanType,
     StatisticMetaData,
 )
 from homeassistant.components.recorder.statistics import (
@@ -56,11 +57,12 @@ async def async_import_daily_charges(
         return
 
     metadata = StatisticMetaData(
-        has_mean=False,
+        mean_type=StatisticMeanType.NONE,
         has_sum=True,
         name="MyUtilities daily energy charge",
         source=DOMAIN,
         statistic_id=STAT_DAILY_CHARGE,
+        unit_class=None,
         unit_of_measurement=CURRENCY_USD,
     )
 

@@ -6,6 +6,16 @@ All notable changes to the **MyUtilities Home Assistant integration**
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/); this
 project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.0.3] - 2026-12-05
+
+### Fixed
+- Daily charge history stopped importing with `Statistics metadata must
+  specify mean_type`. Home Assistant replaced `has_mean` with `mean_type`
+  (`StatisticMeanType`) and added `unit_class` to `StatisticMetaData`; the
+  importer now sets `mean_type=StatisticMeanType.NONE` and `unit_class=None`.
+  Days missed while it was failing are filled in from the thirty-day chart on
+  the next poll.
+
 ## [2.0.0] - 2026-09-11
 
 Rewritten against a captured browser session instead of guessed endpoints.
